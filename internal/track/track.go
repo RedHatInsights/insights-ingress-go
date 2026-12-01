@@ -80,9 +80,19 @@ func NewHandler(
 		}
 		// Forward the caller's identity so payload-tracker can authenticate
 		// the request. Org-level authorization still happens below.
-		if rawIdentity := forwardedIdentity(r.Context()); rawIdentity != "" {
-			ptRequest.Header.Set("x-rh-identity", rawIdentity)
+		// The identity middleware guarantees an identity on this route, so a
+		// missing one is a server-side bug: fail rather than call
+		// payload-tracker unauthenticated.
+		rawIdentity := forwardedIdentity(r.Context())
+		if rawIdentity == "" {
+			requestLogger.WithFields(logrus.Fields{
+				"requestID":         reqID,
+				"incomingRequestID": request_id.GetReqID(r.Context()),
+			}).Error("No identity available to forward to payload-tracker")
+			w.WriteHeader(http.StatusInternalServerError)
+			return
 		}
+		ptRequest.Header.Set("x-rh-identity", rawIdentity)
 
 		response, err := client.Do(ptRequest)
 		if err != nil {

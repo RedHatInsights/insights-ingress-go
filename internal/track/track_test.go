@@ -175,6 +175,25 @@ var _ = Describe("Track", func() {
 			})
 		})
 
+		Context("when no identity is available to forward", func() {
+			It("should return HTTP 500 without calling payload-tracker", func() {
+				called := false
+				httpmock.RegisterResponder("GET", "http://payload-tracker/v1/payloads/3e3f56e642a248008811cce123b2c0f2",
+					func(ptReq *http.Request) (*http.Response, error) {
+						called = true
+						return httpmock.NewStringResponse(200, goodJsonBody), nil
+					})
+				req, err := http.NewRequest("GET", "/api/ingress/v1/track/3e3f56e642a248008811cce123b2c0f2", nil)
+				Expect(err).To(BeNil())
+				rctx := chi.NewRouteContext()
+				rctx.URLParams.Add("requestID", "3e3f56e642a248008811cce123b2c0f2")
+				req = req.WithContext(context.WithValue(context.Background(), chi.RouteCtxKey, rctx))
+				handler.ServeHTTP(rr, req)
+				Expect(rr.Code).To(Equal(500))
+				Expect(called).To(BeFalse())
+			})
+		})
+
 		Context("when payload-tracker rejects the forwarded identity", func() {
 			It("should return HTTP 500 instead of masking it as not found", func() {
 				httpmock.RegisterResponder("GET", "http://payload-tracker/v1/payloads/3e3f56e642a248008811cce123b2c0f2",
