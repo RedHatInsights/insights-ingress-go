@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/go-toolset:latest@sha256:ecfbfea4a8c479a9ae9655ef6bdb692fcdd2d1bdfcea86ad7b168de147a852a2 as builder
+FROM registry.access.redhat.com/ubi9/go-toolset:latest@sha256:5708187e46c08c46336e6630a980a2fdadd54fa20747c19e7ee0c57f9dccc9ee as builder
 
 WORKDIR /go/src/app
 
@@ -19,7 +19,7 @@ RUN go get -d ./... && \
 
 RUN cp /go/src/app/insights-ingress-go /usr/bin/
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1795198179
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1796072640
 
 WORKDIR /
 
