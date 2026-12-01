@@ -3,7 +3,7 @@
 # ready-to-code/`/fs-code` events, but with no `repo:` label check, so
 # without this override every repo polling the same Jira project would
 # dispatch on the same issue. Signed commits are enabled via the harness:
-# block of the code entry in repos.yaml.
+# block of the code entry in hcc-integrations.yaml (RedHatInsights/hcc-fullsend).
 base: https://raw.githubusercontent.com/fullsend-ai/agents/ea29de9bb8b1729b04c0597b48a5c7aae62deb71/harness/code.yaml#sha256=cfa49d4677cc4d6544fcf878e05b0f95620bbb62907289dbc5a22681a7679976
 trigger: >
     has(event.source) && event.source.system == "jira"

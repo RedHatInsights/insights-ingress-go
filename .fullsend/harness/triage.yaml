@@ -2,10 +2,12 @@
 # carrying exactly this repo's `repo:` label, so a mislabeled issue can't
 # get dispatched by more than one repo's poller. The Jira poller reads only
 # the harness `trigger:`, so this can't live on the agents entry in
-# repos.yaml (that field only affects GitHub routing, where this Jira-only
-# expression would suppress triage altogether).
+# hcc-integrations.yaml (RedHatInsights/hcc-fullsend). That field only
+# affects GitHub routing, where this Jira-only expression would suppress
+# triage altogether.
 #
-# Everything else for triage lives in the agents entry in repos.yaml.
+# Everything else for triage lives in the agents entry in
+# hcc-integrations.yaml (RedHatInsights/hcc-fullsend).
 base: https://raw.githubusercontent.com/fullsend-ai/agents/ea29de9bb8b1729b04c0597b48a5c7aae62deb71/harness/triage.yaml#sha256=ce30d5eea5c13c7cf33a7feffa9342d33cb918d485d0587c1030e04766884a0d
 trigger: >
     has(event.source) && event.source.system == "jira"
