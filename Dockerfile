@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/go-toolset:latest@sha256:1ecabc2528608872e826e53323fcbe8a8ddf9f8d9b586aabc7fea9dd3cbe0385 as builder
+FROM registry.access.redhat.com/ubi9/go-toolset:latest@sha256:1dd0b5f457f7368591aa8418510cf5fba44eaf4a648bfd75ccb927fe7bd6943c as builder
 
 WORKDIR /go/src/app
 
