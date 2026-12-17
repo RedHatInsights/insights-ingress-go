@@ -1,7 +1,7 @@
 ################################
 # STEP 1 build executable binary
 ################################
-FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:b9648eda086eb2dd54c4467f14c8d392d47fee590f7abfaf021336cf55f5a06c AS builder
+FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:2606e93f3892429f20cab5bc52d2e81cdaaa98553fcec5fcc7c054dcdf51c08c AS builder
 
 USER 0
 
