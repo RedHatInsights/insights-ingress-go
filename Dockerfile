@@ -1,7 +1,7 @@
 ################################
 # STEP 1 build executable binary
 ################################
-FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:fac2569539437730df25963a66e135ae4fee98711c7bf51d6c2077e89c04fa5c AS builder
+FROM registry.access.redhat.com/hi/go:latest-fips-builder@sha256:5d07a33078f3fa58bd972607c8744ac6c705d796161d90223b0ee0d399997334 AS builder
 
 USER 0
 
@@ -25,7 +25,7 @@ RUN if [ -f /cachi2/cachi2.env ]; then . /cachi2/cachi2.env; fi && \
 ############################
 # STEP 2 build a small image
 ############################
-FROM registry.access.redhat.com/hi/go:latest-fips@sha256:b5cc2371d9f53ed8b91f7c7de949a1a8bb6008a296056327593c570a374d9b74
+FROM registry.access.redhat.com/hi/go:latest-fips@sha256:5b2ccba6181a2a8fe58cd59b03c6a22a2b9aaffc67773e95194288203b0ffcd7
 
 WORKDIR /
 
